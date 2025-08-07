@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide de l'Apprentissage Automatique</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Pour des dégradés de texte optionnels */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-slate-900 to-black text-gray-300 font-sans">
+
+    <div class="container mx-auto p-6 md:p-12">
+
+        <!-- Titre -->
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-cyan-400 to-purple-500 text-gradient">
+                Plongée dans l'Apprentissage Automatique
+            </h1>
+            <p class="text-lg text-gray-400 max-w-3xl mx-auto">
+                Une fiche de révision complète sur les concepts clés de l'apprentissage supervisé, non supervisé et la préparation des données, le tout dans une interface moderne.
+            </p>
+        </header>
+
+        <main class="space-y-16">
+
+            <!-- Section 1: Apprentissage Supervisé -->
+            <section id="supervise" class="bg-gray-800/20 p-8 rounded-xl shadow-2xl border border-gray-700/50">
+                <h2 class="text-3xl font-bold mb-6 text-cyan-400 border-b-2 border-cyan-700 pb-3">1. Apprentissage Supervisé – Classification</h2>
+                
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-2 text-white">🔍 Définition</h3>
+                    <p class="text-gray-400">L’apprentissage supervisé vise à apprendre une fonction à partir de données d’entrée étiquetées, c’est-à-dire que chaque exemple est associé à une valeur cible connue (ou classe).</p>
+                    <blockquote class="border-l-4 border-cyan-500 pl-4 mt-2 text-gray-500 italic">
+                        Exemple : On vous donne 1000 images de fruits avec leur étiquette (pomme, banane, orange), vous apprenez à prédire le fruit sur une nouvelle image.
+                    </blockquote>
+                </div>
+
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-2 text-white">🧪 Types de tâches</h3>
+                    <ul class="list-disc list-inside space-y-2 pl-4 text-gray-400">
+                        <li><b>Classification</b> (sortie = catégorie) : Binaire (oui/non) ou Multiclasse (chien/chat/oiseau).</li>
+                        <li><b>Régression</b> (sortie = valeur continue) : Prédiction du prix d’une maison, de la température, etc.</li>
+                    </ul>
+                </div>
+                
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-2 text-white">🧰 Algorithmes de classification courants</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-left border-collapse">
+                            <thead class="bg-gray-800">
+                                <tr>
+                                    <th class="p-3 border-b-2 border-gray-600">Algorithme</th>
+                                    <th class="p-3 border-b-2 border-gray-600">Principe</th>
+                                    <th class="p-3 border-b-2 border-gray-600">Avantages</th>
+                                    <th class="p-3 border-b-2 border-gray-600">Inconvénients</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-gray-900/50">
+                                <tr class="hover:bg-gray-700/50">
+                                    <td class="p-3 border-b border-gray-700">KNN</td>
+                                    <td class="p-3 border-b border-gray-700">Prédit en regardant les k voisins les plus proches</td>
+                                    <td class="p-3 border-b border-gray-700">Simple, efficace pour petits jeux de données</td>
+                                    <td class="p-3 border-b border-gray-700">Lent avec grandes données</td>
+                                </tr>
+                                <tr class="hover:bg-gray-700/50">
+                                    <td class="p-3 border-b border-gray-700">Logistic Regression</td>
+                                    <td class="p-3 border-b border-gray-700">Modèle probabiliste linéaire</td>
+                                    <td class="p-3 border-b border-gray-700">Interprétable, rapide</td>
+                                    <td class="p-3 border-b border-gray-700">Ne gère pas les relations complexes</td>
+                                </tr>
+                                <tr class="hover:bg-gray-700/50">
+                                    <td class="p-3 border-b border-gray-700">SVM</td>
+                                    <td class="p-3 border-b border-gray-700">Trouve l’hyperplan optimal</td>
+                                    <td class="p-3 border-b border-gray-700">Performant sur données complexes</td>
+                                    <td class="p-3 border-b border-gray-700">Sensible au bruit</td>
+                                </tr>
+                                 <tr class="hover:bg-gray-700/50">
+                                    <td class="p-3 border-b border-gray-700">Naive Bayes</td>
+                                    <td class="p-3 border-b border-gray-700">Basé sur le théorème de Bayes</td>
+                                    <td class="p-3 border-b border-gray-700">Rapide, peu de données nécessaires</td>
+                                    <td class="p-3 border-b border-gray-700">Hypothèse forte d’indépendance</td>
+                                </tr>
+                                <tr class="hover:bg-gray-700/50">
+                                    <td class="p-3 border-b border-gray-700">Random Forest</td>
+                                    <td class="p-3 border-b border-gray-700">Ensemble d’arbres de décision</td>
+                                    <td class="p-3 border-b border-gray-700">Bonne précision, gère données mixtes</td>
+                                    <td class="p-3 border-b border-gray-700">Moins interprétable</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                     <h3 class="text-xl font-semibold mb-2 text-white">📏 Métriques importantes</h3>
+                     <p class="text-gray-400">Accuracy, Recall, Precision, F1-Score, Matrice de confusion.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-2 text-white">📌 Exemple Code (Python / Scikit-learn)</h3>
+                    <div class="bg-black/50 p-4 rounded-lg text-sm font-mono overflow-x-auto">
+<pre><code class="language-python">
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import classification_report
+
+# 1. Chargement des données
+iris = load_iris()
+X, y = iris.data, iris.target
+
+# 2. Séparation train/test
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)
+
+# 3. Entraînement
+model = RandomForestClassifier()
+model.fit(X_train, y_train)
+
+# 4. Évaluation
+y_pred = model.predict(X_test)
+print(classification_report(y_test, y_pred))
+</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Préparation des Données -->
+             <section id="preparation" class="bg-gray-800/20 p-8 rounded-xl shadow-2xl border border-gray-700/50">
+                <h2 class="text-3xl font-bold mb-6 text-green-400 border-b-2 border-green-700 pb-3">2. Préparation et Approfondissement des Données</h2>
+
+                <div class="mb-8">
+                     <h3 class="text-xl font-semibold mb-2 text-white">🔧 Étapes fondamentales</h3>
+                     <ol class="list-decimal list-inside space-y-2 pl-4 text-gray-400">
+                        <li><b>Nettoyage :</b> Imputer/supprimer les manquants, traiter les outliers, dédoublonner.</li>
+                        <li><b>Encodage :</b> Convertir les variables catégorielles en numériques (LabelEncoder, OneHotEncoder).</li>
+                        <li><b>Mise à l’échelle :</b> Standardisation (moyenne=0, écart-type=1) ou Normalisation (valeurs entre 0 et 1).</li>
+                        <li><b>Sélection de variables :</b> Éliminer les variables peu corrélées à la cible.</li>
+                        <li><b>Réduction de dimension :</b> PCA, t-SNE pour simplifier ou visualiser.</li>
+                     </ol>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold mb-2 text-white">📌 Exemple Code de préparation</h3>
+                    <div class="bg-black/50 p-4 rounded-lg text-sm font-mono overflow-x-auto">
+<pre><code class="language-python">
+import pandas as pd
+from sklearn.preprocessing import StandardScaler, LabelEncoder
+from sklearn.impute import SimpleImputer
+
+# Dataset fictif
+data = pd.DataFrame({
+    'age': [25, 30, None, 35],
+    'sexe': ['Homme', 'Femme', 'Femme', 'Homme'],
+    'revenu': [50000, 60000, 55000, None]
+})
+
+# Imputation
+imputer = SimpleImputer(strategy='mean')
+data['age'] = imputer.fit_transform(data[['age']])
+data['revenu'] = imputer.fit_transform(data[['revenu']])
+
+# Encodage
+data['sexe'] = LabelEncoder().fit_transform(data['sexe'])
+
+# Mise à l’échelle
+scaler = StandardScaler()
+data[['age', 'revenu']] = scaler.fit_transform(data[['age', 'revenu']])
+
+print(data)
+</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Apprentissage Non Supervisé -->
+             <section id="non-supervise" class="bg-gray-800/20 p-8 rounded-xl shadow-2xl border border-gray-700/50">
+                <h2 class="text-3xl font-bold mb-6 text-purple-400 border-b-2 border-purple-700 pb-3">3. Apprentissage Non Supervisé – Cas d’usage</h2>
+                
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-2 text-white">🔍 Définition</h3>
+                    <p class="text-gray-400">On n’a pas de cible (label). L’objectif est d’analyser la structure intrinsèque des données pour segmenter, découvrir des groupes, ou détecter des anomalies.</p>
+                </div>
+                
+                 <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-2 text-white">🧪 Algorithmes courants</h3>
+                     <p class="text-gray-400">K-Means (segmentation), DBSCAN (détection d'anomalies), Clustering Hiérarchique, PCA (réduction de dimension).</p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold mb-2 text-white">📌 Exemple K-Means en Python</h3>
+                    <div class="bg-black/50 p-4 rounded-lg text-sm font-mono overflow-x-auto">
+<pre><code class="language-python">
+from sklearn.datasets import make_blobs
+from sklearn.cluster import KMeans
+import matplotlib.pyplot as plt
+
+# Génération de données simulées
+X, _ = make_blobs(n_samples=300, centers=3, random_state=42)
+
+# Clustering
+kmeans = KMeans(n_clusters=3)
+kmeans.fit(X)
+
+# Visualisation
+plt.scatter(X[:, 0], X[:, 1], c=kmeans.labels_)
+plt.title("Clustering K-Means")
+plt.show()
+</code></pre>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Conclusion -->
+            <section id="conclusion" class="text-center">
+                 <h2 class="text-3xl font-bold mb-6 text-white">Conclusion</h2>
+                 <p class="text-lg text-gray-400 max-w-3xl mx-auto">
+                    La distinction fondamentale entre l'apprentissage supervisé et non supervisé réside dans la présence ou l'absence de données étiquetées. Le supervisé excelle dans la prédiction et la classification avec un objectif clair, tandis que le non supervisé est puissant pour explorer et découvrir des structures cachées dans les données. La maîtrise des deux approches, ainsi qu'une préparation rigoureuse des données, est essentielle pour tout projet de science des données réussi.
+                 </p>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center mt-20 pt-8 border-t border-gray-700/50">
+            <p class="text-gray-500">&copy; 2025 - Fiche de Révision sur l'Apprentissage Automatique.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
